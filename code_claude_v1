@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lora in New Orleans</title>
+  <meta name="description" content="Lora's New Orleans schedule April 28 to May 3, SIOP conference week.">
+  <style>
+    :root {
+      --color-text-primary: #111111;
+      --color-text-secondary: #2f2f2f;
+      --color-text-tertiary: #4a4a4a;
+      --color-text-info: #08305a;
+      --color-text-warning: #422405;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #ece9e0;
+      --color-background-info: #d4e7f7;
+      --color-background-warning: #f5e2c2;
+      --color-border-tertiary: #b8b5ab;
+      --color-border-info: #6ba2d2;
+      --border-radius-md: 6px;
+      --border-radius-lg: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: var(--font-sans);
+      color: var(--color-text-primary);
+      background: #f7f4ec;
+      line-height: 1.5;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .nola-wrap { padding: 0.5rem 0 1rem; }
+    .nola-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .nola-header-text { display: flex; flex-direction: column; gap: 4px; }
+    .nola-title { font-size: 26px; font-weight: 600; margin: 0; }
+    .nola-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .nola-privacy-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); background: white; cursor: pointer; font-size: 12px; color: var(--color-text-secondary); font-family: var(--font-sans); }
+    .nola-privacy-toggle:hover { background: var(--color-background-secondary); }
+    .nola-privacy-toggle.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+    .nola-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; padding-bottom: 12px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+    .nola-tab { padding: 6px 12px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: white; color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; font-family: var(--font-sans); }
+    .nola-tab:hover { background: var(--color-background-secondary); }
+    .nola-tab.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+    .nola-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem; padding: 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); font-size: 12px; }
+    .nola-legend-item { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); }
+    .nola-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .nola-day { display: none; }
+    .nola-day.active { display: block; }
+    .nola-day-header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+    .nola-day-title { font-size: 18px; font-weight: 500; margin: 0; }
+    .nola-day-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .nola-block { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 16px; border-radius: var(--border-radius-lg); margin-bottom: 8px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+    .nola-block.featured { border: 2px solid var(--color-border-info); padding: 13px 15px; }
+    .nola-block.session { background: var(--color-background-secondary); }
+    .nola-block.presenting { border: 2px solid #8b1f48; padding: 13px 15px; background: #F4D6E0; }
+    .nola-time { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+    .nola-content { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .nola-content-head { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .nola-activity { font-size: 14px; font-weight: 500; margin: 0; }
+    .nola-where { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .nola-note { font-size: 12px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.5; }
+    .nola-meta { font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .nola-meta-item { display: inline-flex; align-items: center; gap: 4px; }
+    .nola-status { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--border-radius-md); white-space: nowrap; }
+    .status-open { background: #D5E5BD; color: #1a3805; }
+    .status-himali { background: #DFDDFB; color: #28206d; }
+    .status-solo { background: #E5E1D5; color: #3d3c38; }
+    .status-busy { background: #F8D5D5; color: #5a1010; }
+    .status-invite { background: #CFE3F4; color: #08305a; }
+    .status-committee { background: #F4D6E0; color: #4f1828; }
+    .status-presenting { background: #B83968; color: white; }
+    .nola-checklist { background: var(--color-background-secondary); padding: 16px; border-radius: var(--border-radius-md); margin-top: 1.5rem; }
+    .nola-checklist h3 { font-size: 14px; font-weight: 500; margin: 0 0 8px; }
+    .nola-checklist ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
+    .nola-block.private-block .nola-where.private,
+    .nola-block.private-block .nola-note.private,
+    .nola-block.private-block .nola-activity.private { display: none; }
+    .private-mode .nola-block.private-block .nola-where.private,
+    .private-mode .nola-block.private-block .nola-note.private,
+    .private-mode .nola-block.private-block .nola-activity.private { display: block; }
+    .private-mode .nola-block.private-block .nola-where.public,
+    .private-mode .nola-block.private-block .nola-note.public,
+    .private-mode .nola-block.private-block .nola-activity.public { display: none; }
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 32px; }
+      .nola-block { grid-template-columns: 1fr; gap: 4px; }
+      .nola-time { color: var(--color-text-secondary); }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+<h2 class="sr-only">Lora's New Orleans schedule April 28 to May 3, with privacy toggle for receptions, conference sessions, and friend availability indicators.</h2>
+
+<div class="nola-wrap" id="nola-root">
+  <div class="nola-header">
+    <div class="nola-header-text">
+      <h1 class="nola-title">Lora in New Orleans</h1>
+      <p class="nola-sub">Apr 28 — May 3 · SIOP conference week · text me to meet up</p>
+    </div>
+    <button class="nola-privacy-toggle" id="privacy-btn">
+      <span id="privacy-icon">👁</span>
+      <span id="privacy-label">Friend view</span>
+    </button>
+  </div>
+
+  <div class="nola-legend">
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #4d7d18;"></span>Open invite</div>
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #5a52c4;"></span>With Himali</div>
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #B83968;"></span>Presenting / LGBT+ committee</div>
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #1f6db8;"></span>Private event</div>
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #6e6c64;"></span>Solo / decompression</div>
+    <div class="nola-legend-item"><span class="nola-dot" style="background: #c43838;"></span>Conference</div>
+  </div>
+
+  <div class="nola-tabs">
+    <button class="nola-tab active" data-day="tue">Tue 4/28</button>
+    <button class="nola-tab" data-day="wed">Wed 4/29</button>
+    <button class="nola-tab" data-day="thu">Thu 4/30</button>
+    <button class="nola-tab" data-day="fri">Fri 5/1</button>
+    <button class="nola-tab" data-day="sat">Sat 5/2</button>
+    <button class="nola-tab" data-day="sun">Sun 5/3</button>
+  </div>
+
+  <div class="nola-day active" data-day="tue">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Tuesday — arrival day</h2>
+      <p class="nola-day-sub">Landing 12pm. Most of the day with Himali. Working on dissertation 8-11pm.</p>
+    </div>
+
+```
+<div class="nola-block">
+  <div class="nola-time">~1pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">RTA 202 bus from MSY</p>
+      <span class="nola-status status-himali">With Himali</span>
+    </div>
+    <p class="nola-where">$1.25 to Convention Center Blvd, ~5 min walk to hotel</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">2-3pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Mother's lunch</p>
+      <span class="nola-status status-himali">With Himali</span>
+    </div>
+    <p class="nola-where">401 Poydras St · 10 min walk · classic Creole</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $18-32</span><span class="nola-meta-item">veg ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">3-4pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Hotel check-in + decompress</p>
+      <span class="nola-status status-himali">With Himali</span>
+    </div>
+    <p class="nola-where">Renaissance Arts Warehouse · 700 Tchoupitoulas</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">6-7pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Cocktails at Bar Marilou</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">544 Carondelet · 5 min walk · former library of the City Hall Annex · come park your posterior upon a pedestal if you're in town early</p>
+    <div class="nola-meta"><span class="nola-meta-item">cocktails $14-18</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">7-8pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Dinner at The Little Easy</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Cajun/Creole · pet-friendly · dock your derriere</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $25-45</span><span class="nola-meta-item">veg ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">8-11pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Dissertation work at hotel</p>
+      <span class="nola-status status-solo">Heads down</span>
+    </div>
+    <p class="nola-where">Both of us doing dissertation work — message me Wednesday</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-day" data-day="wed">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Wednesday — gallivanting pre-conference</h2>
+      <p class="nola-day-sub">Free morning, conference 4pm, Wed at the Square is the highlight.</p>
+    </div>
+
+```
+<div class="nola-block">
+  <div class="nola-time">9-10am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Conference registration + walk-through</p>
+      <span class="nola-status status-busy">Busy</span>
+    </div>
+    <p class="nola-where">Convention Center · getting the lay of the land</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">10-12pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">FQ wander with Himali</p>
+      <span class="nola-status status-himali">With Himali</span>
+    </div>
+    <p class="nola-where">NOLA Historic Voodoo Museum (724 Dumaine) + FQ stroll</p>
+    <div class="nola-meta"><span class="nola-meta-item">museum $10</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">12:15-2:15pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">WW2 Museum</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">945 Magazine St · 8 min walk · "Degenerate! Hitler's War on Modern Art" · this Hitler guy really sucks and he hates art. i wonder who he reminds me of</p>
+    <p class="nola-note">Cochon Butcher lunch on the way out (next door, 930 Tchoupitoulas)</p>
+    <div class="nola-meta"><span class="nola-meta-item">museum $33+</span><span class="nola-meta-item">lunch $18-30</span><span class="nola-meta-item">veg ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">2:30-3:45pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Ogden Museum + mural walk</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">925 Camp Street · Southern art · murals at 900 + 925 Camp on the way</p>
+    <div class="nola-meta"><span class="nola-meta-item">museum $15</span></div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">4-5:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Hotel reset</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+  </div>
+</div>
+
+<div class="nola-block private-block">
+  <div class="nola-time">5:30-6:15pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity public">Conference reception</p>
+      <p class="nola-activity private">SIOP Newcomer Reception</p>
+      <span class="nola-status status-invite">Private</span>
+    </div>
+    <p class="nola-where private">Convention Center · brief stop</p>
+  </div>
+</div>
+
+<div class="nola-block private-block">
+  <div class="nola-time">6:15-7pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity public">Sponsor happy hour</p>
+      <p class="nola-activity private">P&G Happy Hour at Lucy's</p>
+      <span class="nola-status status-invite">Private</span>
+    </div>
+    <p class="nola-where private">Lucy's Retired Surfers · 701 Tchoupitoulas · next door to hotel</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">7-8pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Kermit Ruffins at Lafayette Square</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">S Maestri St · free outdoor concert · NOLA legend · come boogie with me</p>
+    <div class="nola-meta"><span class="nola-meta-item">free</span><span class="nola-meta-item">cash for food trucks</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">8-10:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Howlin' Wolf — Or Shovaly Plus</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">907 S Peters St · soul-jazz, RnB, pop · "I tend to think of myself as a one-man wolf pack… and now I know for sure, I wanna add some cool cats to my wolf pack."</p>
+    <div class="nola-meta"><span class="nola-meta-item">$10 cover</span></div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-day" data-day="thu">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Thursday — sessions, debate, panel</h2>
+      <p class="nola-day-sub">Two events I'm presenting at + reception circuit. Catch me at 2pm or 5pm if you're around.</p>
+    </div>
+
+```
+<div class="nola-block session">
+  <div class="nola-time">8-8:50am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: On the Spectrum All My (Work) Life</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">218/219 · Autistic experiences before and after hire</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">9-10:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Beyond Utility — ROI in Talent Assessment</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room 217</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">10:30-11:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Designing Work for Disability and Neuro-Inclusion</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room 206</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">11:30-1pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Lunch at Cafe Reconcile + Crescent City Books</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">1631 OC Haley · 8 min walk · workforce nonprofit, M-F lunch only · grab a tray with me</p>
+    <p class="nola-note">Crescent City Books (124 Baronne) + Revelator coffee on the way back</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $18-24</span><span class="nola-meta-item">veg ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block presenting">
+  <div class="nola-time">2-3:20pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Debating: Is ROI Dead?</p>
+      <span class="nola-status status-presenting">I'm moderating</span>
+    </div>
+    <p class="nola-where">Room R3 · KFI debate · come watch me moderate people debating about whether we should kill off ROI</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">3-4pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Coffee with Exhibitors</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">4-4:50pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Assessing the State of the Field</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room R6 · reflexive community conversation</p>
+  </div>
+</div>
+
+<div class="nola-block presenting">
+  <div class="nola-time">5-5:50pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Panel: Beyond Performative Support</p>
+      <span class="nola-status status-presenting">I'm presenting</span>
+    </div>
+    <p class="nola-where">Rooms 203/204 · with my advisor Shelly · DePaul lab measure for inclusive workplaces</p>
+  </div>
+</div>
+
+<div class="nola-block private-block">
+  <div class="nola-time">6-6:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity public">Work dinner</p>
+      <p class="nola-activity private">KF Institute dinner at Meril (hi/bye)</p>
+      <span class="nola-status status-invite">Private</span>
+    </div>
+    <p class="nola-where private">424 Girod · stopping in to say hi only</p>
+  </div>
+</div>
+
+<div class="nola-block private-block">
+  <div class="nola-time">6:30-7:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity public">University reception</p>
+      <p class="nola-activity private">DePaul Reception at The Rusty Nail</p>
+      <span class="nola-status status-invite">Private</span>
+    </div>
+    <p class="nola-where private">1100 Constance · 7 min walk from Meril</p>
+  </div>
+</div>
+
+<div class="nola-block private-block">
+  <div class="nola-time">7:30-9pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity public">University reception</p>
+      <p class="nola-activity private">USF Reception at Hilton</p>
+      <span class="nola-status status-invite">Private</span>
+    </div>
+    <p class="nola-where private">2 Poydras · River Meeting Room</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">9pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Heading back to hotel</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">Friday is a marathon, need rest</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-day" data-day="fri">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Friday — sessions, Workscapes, LGBT+ night</h2>
+      <p class="nola-day-sub">Co-leading Workscapes 6-8pm in Great Hall B. Bar crawl after.</p>
+    </div>
+
+```
+<div class="nola-block session">
+  <div class="nola-time">8-8:50am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: The Creative Catalyst</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room 206 · personal experiences driving innovation</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">9-10:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Learning From Labor</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room R5 · reconnecting work psychology with unions</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">10:30-11:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Measuring Creativity</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room R6 · assessment challenges and innovations</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">11:30-1pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Lunch at Daily Beet</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">1000 Girod · 5 min walk · vegan + GF + healthy bowls · pull up a chair</p>
+    <p class="nola-note">Revelator coffee on the way back</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $15-25</span><span class="nola-meta-item">vegan ✓</span><span class="nola-meta-item">GF ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block presenting">
+  <div class="nola-time">2-3:20pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Workshop: Beyond Checkboxes</p>
+      <span class="nola-status status-presenting">I'm presenting</span>
+    </div>
+    <p class="nola-where">Room R5 · with Himali + UH IO friends · intersectionality through roleplay and reflexivity</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">3:30-5pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Hotel reset + snack stash</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">Eat something — no real dinner until 9pm</p>
+  </div>
+</div>
+
+<div class="nola-block presenting">
+  <div class="nola-time">5-8pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Workscapes — co-organizing</p>
+      <span class="nola-status status-presenting">Co-leading</span>
+    </div>
+    <p class="nola-where">Great Hall B · Convention Center · setup at 5, event 6-8 · come see the show</p>
+    <p class="nola-note">My work is in the show. Friends welcome to swing through.</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">8-9pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Teardown + hotel reset</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">9-9:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Quick dinner at Verti Marte</p>
+      <span class="nola-status status-committee">LGBT+ crew welcome</span>
+    </div>
+    <p class="nola-where">1201 Royal St · 24-hour FQ deli · sandwich on the walk to Bourbon</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $14-22</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">9:45-10:45pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Café Lafitte in Exile</p>
+      <span class="nola-status status-committee">LGBT+ committee</span>
+    </div>
+    <p class="nola-where">901 Bourbon · oldest continuously operating gay bar in US · meet here, friends welcome</p>
+    <div class="nola-meta"><span class="nola-meta-item">drinks $10-15</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">10:45-11:45pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">The Corner Pocket</p>
+      <span class="nola-status status-committee">LGBT+ committee</span>
+    </div>
+    <p class="nola-where">940 St. Louis · stop #2 on the crawl</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">11:45pm+</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">HAUS Rave 2.0</p>
+      <span class="nola-status status-committee">LGBT+ committee</span>
+    </div>
+    <p class="nola-where">Bourbon Pub & Parade · 801 Bourbon · queer girl rave w/ SNAXX</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-day" data-day="sat">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Saturday — sessions, Voodoo, art crawl</h2>
+      <p class="nola-day-sub">Two morning sessions + presentation 3pm + closing plenary, then Julia Street art night.</p>
+    </div>
+
+```
+<div class="nola-block session">
+  <div class="nola-time">9:30-10:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Designing Work for Humans</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">208/209/210 · inclusion, fulfillment, and fun</p>
+  </div>
+</div>
+
+<div class="nola-block session">
+  <div class="nola-time">10:30-11:20am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: Hot Takes, Hot Wings</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room R1 · spicy conversation with IO thought leaders</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">11:30-12:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Lunch at Mother's</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">401 Poydras · 10 min walk · classic Creole · Saturday is for the Po'Boys</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $18-32</span><span class="nola-meta-item">veg ✓</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">12:45-1:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">NOLA Historic Voodoo Museum</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">724 Dumaine · heebie-jeebies time · come along</p>
+    <div class="nola-meta"><span class="nola-meta-item">museum $10</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">1:30-2:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Faulkner House Books + Voodoo Market</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Faulkner House (624 Pirates Alley) — tiny haunted bookstore · Voodoo Market in French Market on the way</p>
+  </div>
+</div>
+
+<div class="nola-block presenting">
+  <div class="nola-time">3-3:50pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Session: From Screen to Science</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+    <p class="nola-where">Room R1 · IO in TV, movies, and games</p>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">4-5pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">SIOP closing plenary</p>
+      <span class="nola-status status-busy">Attending</span>
+    </div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">5-7pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Camp Street Studios + Julia St galleries</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Parlour Gallery (822 Camp) "Re|Structure & Fractals" opening · SMITH contemporary (440 Julia, Artvoices Books) · Le Mieux, Arthur Roger, Boyd Satellite, Callan</p>
+    <p class="nola-note">First Saturday Gallery Openings · free wine in many · come gallery-hop</p>
+    <div class="nola-meta"><span class="nola-meta-item">free</span></div>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">7-8pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Dinner — letting fate decide</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Picking somewhere mid-gallery-hop · text me where I landed</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">8-9:30pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">More First Saturday galleries</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Continue Julia St crawl · openings run til 9pm</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">10pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Hokum (2026) at The Prytania</p>
+      <span class="nola-status status-open">Open invite</span>
+    </div>
+    <p class="nola-where">Prytania Theatres at Canal Place · 333 Canal St · 15 min walk</p>
+    <div class="nola-meta"><span class="nola-meta-item">ticket ~$13</span></div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-day" data-day="sun">
+    <div class="nola-day-header">
+      <h2 class="nola-day-title">Sunday — Cemetery + departure</h2>
+      <p class="nola-day-sub">Solo morning, 4pm flight. Want to be by myself.</p>
+    </div>
+
+```
+<div class="nola-block">
+  <div class="nola-time">7:30-9am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Breakfast + finish packing</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">NO Coffee & Beignet Co. in hotel lobby</p>
+    <div class="nola-meta"><span class="nola-meta-item">$ $8-15</span></div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">9-9:15am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Check out, store bag</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">Bag at Renaissance front desk, retrieve before flight</p>
+  </div>
+</div>
+
+<div class="nola-block featured">
+  <div class="nola-time">10-11am</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">St. Louis Cemetery #1 tour</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">Cemetery Tours NOLA · meet at Basin St Station, 501 Basin St · book ahead</p>
+    <p class="nola-note">Marie Laveau's tomb + Nicolas Cage's pyramid</p>
+    <div class="nola-meta"><span class="nola-meta-item">tour $25</span></div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">11am-1pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Walk back, decompress, retrieve bag</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+  </div>
+</div>
+
+<div class="nola-block">
+  <div class="nola-time">1:15pm</div>
+  <div class="nola-content">
+    <div class="nola-content-head">
+      <p class="nola-activity">Uber/Lyft to MSY</p>
+      <span class="nola-status status-solo">Solo</span>
+    </div>
+    <p class="nola-where">4pm flight · ~30-40 min ride</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="nola-checklist">
+    <h3>Pre-trip booking checklist</h3>
+    <ul>
+      <li>Cemetery Tours NOLA — Sun 10am, $25, book at cemeterytourneworleans.com</li>
+      <li>Hokum (2026) — Sat 10pm, Prytania Theatres at Canal Place (333 Canal)</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<script>
+  document.querySelectorAll('.nola-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const day = tab.dataset.day;
+      document.querySelectorAll('.nola-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nola-day').forEach(d => d.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.nola-day[data-day="' + day + '"]').classList.add('active');
+    });
+  });
+
+  const root = document.getElementById('nola-root');
+  const btn = document.getElementById('privacy-btn');
+  const icon = document.getElementById('privacy-icon');
+  const label = document.getElementById('privacy-label');
+
+  function setMode(isPrivate) {
+    if (isPrivate) {
+      root.classList.add('private-mode');
+      icon.textContent = '🔓';
+      label.textContent = 'My view (full details)';
+      btn.classList.add('active');
+      try { localStorage.setItem('nola-privacy', 'private'); } catch(e) {}
+    } else {
+      root.classList.remove('private-mode');
+      icon.textContent = '👁';
+      label.textContent = 'Friend view';
+      btn.classList.remove('active');
+      try { localStorage.setItem('nola-privacy', 'friend'); } catch(e) {}
+    }
+  }
+
+  let stored = 'friend';
+  try { stored = localStorage.getItem('nola-privacy') || 'friend'; } catch(e) {}
+  setMode(stored === 'private');
+
+  btn.addEventListener('click', () => {
+    setMode(!root.classList.contains('private-mode'));
+  });
+</script>
+
+</body>
+</html>
